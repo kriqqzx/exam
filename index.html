@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Корочки.есть - Образовательный портал</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            background: #e0e0e0;
+            aspect-ratio: 16 / 9;
+        }
+
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: 2px solid white;
+            cursor: pointer;
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .slider-btn:hover {
+            background: rgba(0, 0, 0, 0.8);
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .slider-btn.prev {
+            left: 16px;
+        }
+
+        .slider-btn.next {
+            right: 16px;
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background: white;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h1, h2, h3 {
+            color: #1a1a2e;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+            color: #4361ee;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: #333;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #4361ee;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+        }
+
+        button {
+            background: #4361ee;
+            color: white;
+        }
+
+        button:hover {
+            background: #3a56d4;
+        }
+
+        button.secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        button.secondary:hover {
+            background: #5a6268;
+        }
+
+        button.success {
+            background: #2ecc71;
+            color: white;
+        }
+
+        button.success:hover {
+            background: #27ae60;
+        }
+
+        button.danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        button.danger:hover {
+            background: #c0392b;
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 13px;
+            margin-top: 6px;
+            text-align: center;
+        }
+
+        .application-item {
+            border: 1px solid #eee;
+            border-radius: 14px;
+            padding: 16px;
+            margin: 12px 0;
+            background: #fafafa;
+        }
+
+        .status-new { color: #f39c12; font-weight: 600; }
+        .status-learning { color: #3498db; font-weight: 600; }
+        .status-completed { color: #2ecc71; font-weight: 600; }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .nav-buttons button {
+            flex: 1;
+            margin: 0;
+        }
+
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #eee;
+        }
+
+        .admin-table {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 10px 8px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f5f5f5;
+            font-weight: 600;
+        }
+
+        select.status-select {
+            width: 100%;
+            padding: 6px;
+            margin: 0;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 12px; }
+            .card { padding: 18px; }
+            .slider-container { border-radius: 12px; }
+            .slider-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 20px;
+            }
+            .slider-btn.prev { left: 10px; }
+            .slider-btn.next { right: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="app"></div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        const apiUrl = 'http://localhost:3001/api';
+        let currentSlide = 0;
+        let sliderInterval;
+
+        function formatPhone(input) {
+            let value = input.value.replace(/\D/g, '');
+            if (value.length > 11) value = value.slice(0, 11);
+            let formatted = '';
+            if (value.length > 0) formatted = '8';
+            if (value.length > 1) formatted += '(' + value.slice(1, 4);
+            if (value.length > 4) formatted += ')' + value.slice(4, 7);
+            if (value.length > 7) formatted += '-' + value.slice(7, 9);
+            if (value.length > 9) formatted += '-' + value.slice(9, 11);
+            input.value = formatted;
+        }
+
+        function initSlider() {
+            const slider = document.getElementById('slider');
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.dot');
+            if (!slider || slides.length === 0) return;
+            
+            function updateSlider() {
+                slider.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
+                dots.forEach(function(dot, i) {
+                    if (i === currentSlide) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+            
+            window.prevSlide = function() {
+                currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+                updateSlider();
+                resetInterval();
+            };
+            
+            window.nextSlide = function() {
+                currentSlide = (currentSlide + 1) % slides.length;
+                updateSlider();
+                resetInterval();
+            };
+            
+            window.goToSlide = function(index) {
+                currentSlide = index;
+                updateSlider();
+                resetInterval();
+            };
+            
+            function resetInterval() {
+                clearInterval(sliderInterval);
+                sliderInterval = setInterval(function() {
+                    currentSlide = (currentSlide + 1) % slides.length;
+                    updateSlider();
+                }, 3000);
+            }
+            
+            resetInterval();
+            updateSlider();
+        }
+
+        function showPage(page) {
+            if (page === 'home') showHome();
+            else if (page === 'register') showRegister();
+            else if (page === 'login') showLogin();
+            else if (page === 'profile') showProfile();
+            else if (page === 'admin') showAdminPanel();
+        }
+
+        function showHome() {
+            var slidesHtml = '';
+            for (var i = 1; i <= 4; i++) {
+                slidesHtml += '<div class="slide" style="background-image: url(\'images/slide' + i + '.jpg\'); background-size: cover;"></div>';
+            }
+            
+            document.getElementById('app').innerHTML = `
+                <div class="slider-container">
+                    <button class="slider-btn prev" onclick="prevSlide()">‹</button>
+                    <div class="slider" id="slider">
+                        ${slidesHtml}
+                    </div>
+                    <div class="slider-dots">
+                        <div class="dot" onclick="goToSlide(0)"></div>
+                        <div class="dot" onclick="goToSlide(1)"></div>
+                        <div class="dot" onclick="goToSlide(2)"></div>
+                        <div class="dot" onclick="goToSlide(3)"></div>
+                    </div>
+                    <button class="slider-btn next" onclick="nextSlide()">›</button>
+                </div>
+                <div class="card">
+                    <div class="logo">Корочки.есть</div>
+                    <p style="text-align:center; margin-bottom:20px; color:#666;">Онлайн курсы дополнительного профессионального образования</p>
+                    <button onclick="showPage('register')">Регистрация</button>
+                    <button onclick="showPage('login')" style="margin-top:12px">Вход</button>
+                </div>
+            `;
+            initSlider();
+        }
+
+        function showRegister() {
+            document.getElementById('app').innerHTML = `
+                <div class="card">
+                    <h2>Регистрация</h2>
+                    <div id="errorMsg" class="error"></div>
+                    <div class="form-group"><label>Логин (латиница и цифры, не менее 6 символов)</label><input type="text" id="login" placeholder="login123"></div>
+                    <div class="form-group"><label>Пароль (не менее 8 символов)</label><input type="password" id="password" placeholder="********"></div>
+                    <div class="form-group"><label>ФИО (только кириллица)</label><input type="text" id="name" placeholder="Иванов Иван Иванович"></div>
+                    <div class="form-group"><label>Телефон (автоматический формат)</label><input type="text" id="phone" placeholder="8(XXX)XXX-XX-XX" oninput="formatPhone(this)"></div>
+                    <div class="form-group"><label>Email</label><input type="email" id="email" placeholder="example@mail.ru"></div>
+                    <button onclick="register()">Зарегистрироваться</button>
+                    <button class="secondary" onclick="showPage('home')" style="margin-top:12px">Назад</button>
+                    <p style="text-align:center; margin-top:16px;">Уже есть аккаунт? <a href="#" onclick="showPage('login')">Войти</a></p>
+                </div>
+            `;
+        }
+
+        async function register() {
+            var login = document.getElementById('login').value;
+            var password = document.getElementById('password').value;
+            var name = document.getElementById('name').value;
+            var phone = document.getElementById('phone').value;
+            var email = document.getElementById('email').value;
+            
+            try {
+                var response = await fetch(apiUrl + '/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ login: login, password: password, name: name, phone: phone, email: email })
+                });
+                var data = await response.json();
+                if (response.ok) {
+                    alert('Регистрация успешна');
+                    showPage('login');
+                } else {
+                    document.getElementById('errorMsg').innerText = data.error;
+                }
+            } catch(e) {
+                document.getElementById('errorMsg').innerText = 'Ошибка соединения с сервером';
+            }
+        }
+
+        function showLogin() {
+            document.getElementById('app').innerHTML = `
+                <div class="card">
+                    <h2>Вход</h2>
+                    <div id="errorMsg" class="error"></div>
+                    <div class="form-group"><label>Логин</label><input type="text" id="login" placeholder="Введите логин"></div>
+                    <div class="form-group"><label>Пароль</label><input type="password" id="password" placeholder="Введите пароль"></div>
+                    <button onclick="login()">Войти</button>
+                    <button class="secondary" onclick="showPage('home')" style="margin-top:12px">Назад</button>
+                    <p style="text-align:center; margin-top:16px;">Нет аккаунта? <a href="#" onclick="showPage('register')">Регистрация</a></p>
+                </div>
+            `;
+        }
+
+        async function login() {
+            var login = document.getElementById('login').value;
+            var password = document.getElementById('password').value;
+            
+            try {
+                var response = await fetch(apiUrl + '/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ login: login, password: password })
+                });
+                var data = await response.json();
+                if (response.ok) {
+                    currentUser = data.user;
+                    if (currentUser.role === 'admin') {
+                        showPage('admin');
+                    } else {
+                        showPage('profile');
+                    }
+                } else {
+                    document.getElementById('errorMsg').innerText = data.error;
+                }
+            } catch(e) {
+                document.getElementById('errorMsg').innerText = 'Ошибка соединения с сервером';
+            }
+        }
+
+        async function showProfile() {
+            document.getElementById('app').innerHTML = '<div class="card"><h2>Загрузка...</h2></div>';
+            
+            try {
+                var response = await fetch(apiUrl + '/applications/' + currentUser.id);
+                var applications = await response.json();
+                var courses = ['Основы алгоритмизации и программирования', 'Основы веб-дизайна', 'Основы проектирования баз данных'];
+                var appsHtml = '';
+                
+                for (var i = 0; i < applications.length; i++) {
+                    var app = applications[i];
+                    var statusClass = '';
+                    if (app.status === 'Новая') statusClass = 'status-new';
+                    else if (app.status === 'Идет обучение') statusClass = 'status-learning';
+                    else if (app.status === 'Обучение завершено') statusClass = 'status-completed';
+                    
+                    appsHtml += '<div class="application-item">';
+                    appsHtml += '<div><strong>' + app.course + '</strong></div>';
+                    appsHtml += '<div>Дата: ' + app.date + '</div>';
+                    appsHtml += '<div>Оплата: ' + app.payment + '</div>';
+                    appsHtml += '<div>Статус: <span class="' + statusClass + '">' + app.status + '</span></div>';
+                    
+                    if (app.status === 'Обучение завершено' && !app.review) {
+                        appsHtml += '<div style="margin-top:12px; padding-top:12px; border-top:1px solid #eee;">';
+                        appsHtml += '<textarea id="review_' + app.id + '" placeholder="Оставьте отзыв о качестве образовательных услуг" rows="2" style="width:100%"></textarea>';
+                        appsHtml += '<button onclick="submitReview(' + app.id + ')" style="margin-top:8px">Оставить отзыв</button>';
+                        appsHtml += '</div>';
+                    } else if (app.review) {
+                        appsHtml += '<div style="margin-top:12px"><strong>Отзыв:</strong> ' + app.review + '</div>';
+                    }
+                    appsHtml += '</div>';
+                }
+                
+                if (applications.length === 0) {
+                    appsHtml = '<p style="text-align:center; color:#999;">У вас пока нет заявок</p>';
+                }
+                
+                document.getElementById('app').innerHTML = `
+                    <div class="card">
+                        <h2>Привет, ${currentUser.name}</h2>
+                        <div class="nav-buttons">
+                            <button class="success" onclick="showCreateForm()">Новая заявка</button>
+                            <button class="danger" onclick="logout()">Выйти</button>
+                        </div>
+                        <div id="createForm" style="display:none">
+                            <hr><h3>Новая заявка</h3>
+                            <div class="form-group"><label>Курс</label><select id="course"><option value="">Выберите курс</option>${courses.map(function(c) { return '<option value="' + c + '">' + c + '</option>'; }).join('')}</select></div>
+                            <div class="form-group"><label>Дата начала обучения</label><input type="date" id="date"></div>
+                            <div class="form-group"><label>Способ оплаты</label><select id="payment"><option value="">Выберите способ</option><option value="Наличными">Наличными</option><option value="Перевод по номеру телефона">Перевод по номеру телефона</option></select></div>
+                            <button onclick="createApplication()">Отправить заявку</button>
+                            <button class="secondary" onclick="hideCreateForm()">Отмена</button>
+                        </div>
+                        <hr><h3>Мои заявки</h3>
+                        ${appsHtml}
+                    </div>
+                `;
+            } catch(e) {
+                document.getElementById('app').innerHTML = '<div class="card"><h2>Ошибка загрузки</h2><button onclick="showProfile()">Повторить</button></div>';
+            }
+        }
+
+        window.showCreateForm = function() {
+            document.getElementById('createForm').style.display = 'block';
+        };
+        
+        window.hideCreateForm = function() {
+            document.getElementById('createForm').style.display = 'none';
+        };
+        
+        async function createApplication() {
+            var course = document.getElementById('course').value;
+            var date = document.getElementById('date').value;
+            var payment = document.getElementById('payment').value;
+            if (!course || !date || !payment) {
+                alert('Заполните все поля');
+                return;
+            }
+            var response = await fetch(apiUrl + '/application', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ userId: currentUser.id, course: course, date: date, payment: payment })
+            });
+            if (response.ok) {
+                alert('Заявка создана');
+                hideCreateForm();
+                showProfile();
+            } else {
+                alert('Ошибка при создании заявки');
+            }
+        }
+        
+        window.submitReview = async function(applicationId) {
+            var review = document.getElementById('review_' + applicationId).value;
+            if (!review) {
+                alert('Введите отзыв');
+                return;
+            }
+            var response = await fetch(apiUrl + '/review', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ userId: currentUser.id, applicationId: applicationId, review: review })
+            });
+            if (response.ok) {
+                alert('Спасибо за отзыв');
+                showProfile();
+            } else {
+                alert('Ошибка при сохранении отзыва');
+            }
+        };
+
+        async function showAdminPanel() {
+            document.getElementById('app').innerHTML = '<div class="card"><h2>Загрузка...</h2></div>';
+            
+            try {
+                var response = await fetch(apiUrl + '/all-applications');
+                var applications = await response.json();
+                var tableHtml = '<div class="admin-table"><table><thead><tr><th>ID</th><th>Пользователь</th><th>Курс</th><th>Дата</th><th>Оплата</th><th>Статус</th><th></th></tr></thead><tbody>';
+                
+                for (var i = 0; i < applications.length; i++) {
+                    var app = applications[i];
+                    tableHtml += '<tr>';
+                    tableHtml += '<td>' + app.id + '</td>';
+                    tableHtml += '<td>' + app.name + '<br><small style="color:#666">' + app.login + '</small></td>';
+                    tableHtml += '<td>' + app.course + '</td>';
+                    tableHtml += '<td>' + app.date + '</td>';
+                    tableHtml += '<td>' + app.payment + '</td>';
+                    tableHtml += '<td><select class="status-select" id="status_' + app.id + '">';
+                    tableHtml += '<option value="Новая" ' + (app.status === 'Новая' ? 'selected' : '') + '>Новая</option>';
+                    tableHtml += '<option value="Идет обучение" ' + (app.status === 'Идет обучение' ? 'selected' : '') + '>Идет обучение</option>';
+                    tableHtml += '<option value="Обучение завершено" ' + (app.status === 'Обучение завершено' ? 'selected' : '') + '>Обучение завершено</option>';
+                    tableHtml += '</select></td>';
+                    tableHtml += '<td><button style="background:#2ecc71; padding:6px 12px; margin:0;" onclick="updateStatus(' + app.id + ')">Сохранить</button></td>';
+                    tableHtml += '</tr>';
+                }
+                tableHtml += '</tbody>}</div>';
+                
+                document.getElementById('app').innerHTML = `
+                    <div class="card">
+                        <h2>Панель администратора</h2>
+                        <div class="nav-buttons">
+                            <button onclick="showPage('profile')">В профиль</button>
+                            <button class="danger" onclick="logout()">Выйти</button>
+                        </div>
+                        <hr><h3>Все заявки</h3>
+                        ${tableHtml}
+                    </div>
+                `;
+            } catch(e) {
+                document.getElementById('app').innerHTML = '<div class="card"><h2>Ошибка загрузки</h2><button onclick="showAdminPanel()">Повторить</button></div>';
+            }
+        }
+        
+        window.updateStatus = async function(applicationId) {
+            var status = document.getElementById('status_' + applicationId).value;
+            var response = await fetch(apiUrl + '/application/' + applicationId + '/status', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status: status })
+            });
+            if (response.ok) {
+                alert('Статус обновлён');
+                showAdminPanel();
+            } else {
+                alert('Ошибка обновления статуса');
+            }
+        };
+        
+        function logout() {
+            currentUser = null;
+            showPage('home');
+        }
+        
+        showPage('home');
+    </script>
+</body>
+</html>
+slide1.jpg
